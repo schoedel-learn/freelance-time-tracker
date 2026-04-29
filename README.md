@@ -1,6 +1,8 @@
 
 # Freelance Time Tracker
 
+![Dev Build & Validate](https://github.com/schoedel-learn/freelance-time-tracker/actions/workflows/dev-build.yml/badge.svg)
+
 A comprehensive time tracking and project management application for freelancers. This app is designed to manage projects, time logs, invoices, goals, and timelines efficiently.
 
 Developed by **CodēCodes**  
@@ -16,10 +18,76 @@ GitHub: [CodēCodes GitHub](https://github.com/Cod-e-Codes)
 - **Documents**: Upload, view, and manage project-related documents.
 - **Tabs for Details**: Navigate between project tabs like details, goals, documents, timelines, and timesheets.
 
+## Development Setup
+
+### Prerequisites
+
+| Tool | Minimum version | Install guide |
+|------|-----------------|---------------|
+| Flutter SDK | 3.24.x (Dart ≥ 3.5.1) | [flutter.dev/get-started](https://docs.flutter.dev/get-started/install) |
+| Dart SDK | ships with Flutter | — |
+| Git | any recent | [git-scm.com](https://git-scm.com/) |
+
+> **Platform note:** The `android/`, `ios/`, `linux/`, `macos/`, `web/`, and `windows/` platform
+> folders are excluded from version control (`.gitignore`). Flutter regenerates them automatically
+> when you add a target platform.
+
+### Quick start
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/schoedel-learn/freelance-time-tracker.git
+cd freelance-time-tracker
+
+# 2. Install dependencies
+flutter pub get
+
+# 3. Run the app on a connected device / emulator
+flutter run
+
+# To target a specific platform (example: web)
+flutter create --platforms=web .   # generates the web/ folder once
+flutter run -d chrome
+```
+
+### Run the static analyser
+
+```bash
+flutter analyze
+```
+
+### Run the unit tests
+
+```bash
+flutter test --reporter=compact
+```
+
+Tests live in `test/model_test.dart` and cover the pure-Dart business logic of the
+`Project` and `TimeLog` models (no device or Hive initialisation required).
+
+### Build a release artefact (web example)
+
+```bash
+flutter create --platforms=web .   # only needed once
+flutter build web --release        # output → build/web/
+```
+
+### CI / GitHub Actions
+
+The repository ships with a workflow at `.github/workflows/dev-build.yml` that
+runs automatically on every push and pull-request to `main`. It performs the
+following checks on `ubuntu-latest` with the latest stable Flutter:
+
+1. `flutter pub get` — resolve dependencies
+2. `flutter analyze` — static analysis
+3. `flutter test` — unit tests
+4. `flutter build web --release` — full web build smoke-check
+
 ## Installation
+
 1. Clone this repository:
    ```bash
-   git clone https://github.com/Cod-e-Codes/freelance-time-tracker.git
+   git clone https://github.com/schoedel-learn/freelance-time-tracker.git
    ```
 2. Navigate to the project directory:
    ```bash
